@@ -1,0 +1,418 @@
+
+/* ==========================================================================
+   Global Styles
+   ========================================================================== */
+body {
+  font-family: 'Tajawal', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+/* ==========================================================================
+   Hero Section
+   Full-width banner with overlay and call-to-action
+   ========================================================================== */
+.hero {
+  background: url("../images/hero.png") no-repeat center center/cover;
+  color: #fff;
+  text-align: center;
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(31, 58, 64, 0.8) 0%, rgba(31, 58, 64, 0.6) 100%);
+  z-index: 1; /* Overlay sits above background */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2; /* Ensures text/content appear above overlay */
+  max-width: 700px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Primary Button */
+.btn {
+  background: linear-gradient(45deg, #d4af7f, #c39a6b);
+  color: #1f3a40;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 127, 0.3);
+}
+.btn:hover {
+  background: linear-gradient(45deg, #c39a6b, #d4af7f);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 127, 0.4);
+  color: #fff;
+}
+
+/* ==========================================================================
+   About Section
+   Includes background image overlay and descriptive content
+   ========================================================================== */
+.about {
+  background: linear-gradient(rgba(31,58,64,0.9), rgba(31,58,64,0.95));
+  color: #fff;
+  text-align: center;
+  padding: 5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-background {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url("../images/AboutUs.jpg") no-repeat center/cover;
+  opacity: 0.1; /* Light faded background */
+  z-index: 0;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: auto;
+  position: relative;
+  z-index: 1; /* Content above background */
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  color: #d4af7f;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.about p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  color: #f8f6f2;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.about p i, .about h2 i {
+  font-size: 1.4rem;
+  color: #d4af7f;
+  flex-shrink: 0;
+  margin-top: 4px;
+  text-shadow: 0 0 8px #d4af7f;
+  transition: all 0.8s ease;
+}
+
+/* ==========================================================================
+   Highlights Section (Why Choose Us)
+   ========================================================================== */
+.highlights {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: #f8f6f2;
+}
+
+.highlights h2 {
+  margin-bottom: 3rem;
+  font-size: 2.2rem;
+  color: #1f3a40;
+  position: relative;
+}
+.highlights h2::after {
+  content: "";
+  display: block;
+  width: 80px; height: 4px;
+  background: #d4af7f;
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
+/* Highlights Grid Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  padding: 2.5rem 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: all 0.4s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Shiny effect on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212,175,127,0.1), transparent);
+  transition: left 0.6s ease;
+}
+.card:hover::before { left: 100%; }
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card .icon {
+  font-size: 3rem;
+  color: #d4af7f;
+  margin-bottom: 1rem;
+  transition: transform 0.4s;
+}
+.card:hover .icon { transform: rotate(-10deg) scale(1.2); }
+
+.card h3 {
+  color: #1f3a40;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+.card p {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Services Section
+   Service cards with image overlay and details
+   ========================================================================== */
+.services {
+  background: #fff;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.services h2 {
+  font-size: 2.2rem;
+  color: #1f3a40;
+  margin-bottom: 3rem;
+  position: relative;
+}
+.services h2::after {
+  content: "";
+  display: block;
+  width: 80px; height: 4px;
+  background: #d4af7f;
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
+/* Grid Layout */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: all 0.4s ease;
+  position: relative;
+}
+.service-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Service Image + Hover Zoom */
+.service-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+.service-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.service-card:hover .service-image img { transform: scale(1.1); }
+
+/* Gradient overlay with text */
+.service-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(31,58,64,0.9));
+  color: white;
+  padding: 1rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.service-card:hover .service-overlay { transform: translateY(0); }
+.overlay-text {
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Service Content Area */
+.service-content {
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+/* Shiny sweep animation on hover */
+.service-content::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(120deg, transparent 40%, rgba(212,175,127,.08) 60%, transparent 80%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.service-card:hover .service-content::after { transform: translateX(100%); }
+
+/* Icons inside services */
+.service-content .icon {
+  font-size: 2.5rem;
+  color: #d4af7f;
+  margin-bottom: 1rem;
+  transition: transform 0.4s;
+  position: relative;
+  z-index: 2;
+}
+.service-card:hover .service-content .icon { transform: rotate(-10deg) scale(1.2); }
+
+/* Service Titles */
+.service-content h3 {
+  color: #1f3a40;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  position: relative;
+  z-index: 2;
+}
+.service-content h3::after {
+  content:"";
+  display:block;
+  width: 48px; height: 3px;
+  background: #d4af7f;
+  margin: .6rem auto 0;
+  border-radius: 2px;
+}
+
+/* Service Lists */
+.service-content ul {
+  list-style: none;
+  padding: 0; margin: 0;
+  color: #555;
+  line-height: 1.7;
+  text-align: start;
+  position: relative;
+  z-index: 2;
+}
+.service-content ul li {
+  position: relative;
+  padding-right: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.service-content ul li::before {
+  content: "✓";
+  position: absolute;
+  right: 0;
+  color: #d4af7f;
+  font-weight: bold;
+}
+
+/* Service Paragraphs */
+.service-content p {
+  color: #555;
+  line-height: 1.7;
+  text-align: start;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ==========================================================================
+   Scroll Animations
+   Simple fade-in with delay classes
+   ========================================================================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.delay-1 { transition-delay: 0.3s; }
+.delay-2 { transition-delay: 0.6s; }
+.delay-3 { transition-delay: 0.9s; }
+.delay-4 { transition-delay: 1.2s; }
+.delay-5 { transition-delay: 1.5s; }
+
+/* ==========================================================================
+   Responsive Design
+   Adjustments for tablets and mobiles
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.2rem; }
+  .hero p { font-size: 1rem; }
+  .about h2 { font-size: 2rem; }
+  .about p { font-size: 1rem; }
+  .services h2 { font-size: 2rem; }
+  .service-cards {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .service-card { margin-bottom: 1rem; }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 4rem 1.5rem; }
+  .about { padding: 3rem 1.5rem; }
+  .highlights { padding: 3rem 1.5rem; }
+  .services { padding: 3rem 1.5rem; }
+  .service-content { padding: 1.5rem 1rem; }
+  .service-image { height: 180px; }
+}

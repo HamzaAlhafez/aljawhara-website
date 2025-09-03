@@ -1,0 +1,432 @@
+
+/* ==========================================================================
+   Global Styles
+   ========================================================================== */
+body {
+    margin: 0;
+    font-family: 'Tajawal', sans-serif;
+    background: #fdfcf9; /* Light background */
+    color: #333;
+    line-height: 1.6; /* Default text line height */
+}
+
+/* ==========================================================================
+   Header Section
+   Sticky header with blur and smooth shadow
+   ========================================================================== */
+.main-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(212, 175, 127, 0.1);
+}
+
+.main-header.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 25px rgba(0,0,0,0.12);
+}
+
+.main-header .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    position: relative;
+}
+
+/* ==========================================================================
+   Logo
+   ========================================================================== */
+.logo {
+    transition: transform 0.3s ease;
+    z-index: 1001;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 90px;
+    max-width: 180px;
+    object-fit: contain;
+    margin-top: -5px;
+    margin-bottom: -5px;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo:hover img {
+    filter: drop-shadow(0 4px 12px rgba(212, 175, 127, 0.3));
+}
+
+/* ==========================================================================
+   Navigation Links
+   ========================================================================== */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #1f3a40;
+    font-weight: 500;
+    font-size: 1.05rem;
+    position: relative;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+/* Hover Effects */
+.nav-links a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(212, 175, 127, 0.1), rgba(212, 175, 127, 0.05));
+    border-radius: 25px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover::before,
+.nav-links .active::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #d4af7f, #b8956a);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-links a:hover::after,
+.nav-links .active::after {
+    width: 60%;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: #d4af7f;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Mobile Menu Toggle
+   ========================================================================== */
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #1f3a40;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    z-index: 1002;
+    background: transparent;
+    border: none;
+}
+
+.menu-toggle:hover {
+    color: #d4af7f;
+    background: rgba(212, 175, 127, 0.1);
+    transform: scale(1.1);
+}
+
+.menu-toggle.active {
+    color: #d4af7f;
+}
+
+.menu-toggle i {
+    transition: all 0.3s ease;
+}
+
+
+/* ==========================================================================
+   Mobile Responsive Styles
+   ========================================================================== */
+@media (max-width: 768px) {
+    .main-header .container { height: 70px; padding: 0.5rem 1.5rem; }
+    .logo img { height: 70px; max-width: 140px; margin-top: -3px; margin-bottom: -3px; }
+    .menu-toggle { display: block; }
+
+    /* Mobile Menu Panel */
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 280px;
+        flex-direction: column;
+        background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(253,252,249,0.98));
+        backdrop-filter: blur(20px);
+        padding: 6rem 0 2rem 0;
+        gap: 0;
+        box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+        transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+        border-left: 1px solid rgba(212,175,127,0.2);
+        overflow-y: auto;
+    }
+
+    .nav-links.open { right: 0; display: flex; }
+
+    /* Menu Items Animation */
+    .nav-links li {
+        width: 100%;
+        opacity: 0;
+        transform: translateX(50px);
+        animation: slideInRight 0.6s ease forwards;
+        position: relative;
+    }
+    .nav-links.open li:nth-child(1) { animation-delay: 0.1s; }
+    .nav-links.open li:nth-child(2) { animation-delay: 0.2s; }
+    .nav-links.open li:nth-child(3) { animation-delay: 0.3s; }
+    .nav-links.open li:nth-child(4) { animation-delay: 0.4s; }
+
+    /* Mobile Link Styling */
+    .nav-links a {
+        width: 100%;
+        padding: 1.2rem 2rem;
+        margin: 0.3rem 0;
+        border-radius: 0;
+        font-size: 1.1rem;
+        font-weight: 500;
+        background: transparent;
+        border-right: 4px solid transparent;
+    }
+
+    .nav-links a::before { border-radius: 0; }
+    .nav-links a::after { display: none; }
+
+    .nav-links a:hover,
+    .nav-links .active {
+        background: linear-gradient(90deg, rgba(212,175,127,0.15), transparent);
+        border-right-color: #d4af7f;
+        color: #d4af7f;
+        transform: translateX(5px);
+        box-shadow: 0 4px 15px rgba(212,175,127,0.2);
+    }
+
+    /* Close Button */
+    .nav-links::after {
+        content: "✕";
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        background: rgba(212,175,127,0.1);
+        color: #d4af7f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1.2rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+    .nav-links::after:hover { background: rgba(212,175,127,0.2); transform: scale(1.1); }
+}
+
+/* ==========================================================================
+   Header Animations
+   ========================================================================== */
+@keyframes slideInRight {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================================================================
+   Footer Section
+   ========================================================================== */
+.footer {
+    background: linear-gradient(135deg, #1f3a40, #0f1e26);
+    color: #fdfcf9;
+    padding: 5rem 2rem 3rem;
+    font-family: 'Tajawal', sans-serif;
+    position: relative;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.footer-col {
+    padding: 2rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.footer-col:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 25px 50px rgba(212,175,127,0.6);
+    background: rgba(212,175,127,0.08);
+}
+
+
+.footer h3, .footer h4 {
+    margin-bottom: 1rem;
+    color: #ffd27f;
+    font-weight: 700;
+    text-shadow: 0 0 5px #ffd27f;
+}
+
+.footer p, .footer a {
+    font-size: 0.95rem;
+    color: #fdfcf9;
+    text-decoration: none;
+    line-height: 1.6;
+}
+
+.footer a:hover {
+    color: #ffd27f;
+    text-shadow: 0 0 8px #ffd27f;
+    transform: scale(1.05);
+}
+
+/* Social Icons */
+.socials a {
+    display: inline-block;
+    margin-right: 12px;
+    font-size: 1.6rem;
+    color: #fdfcf9;
+    transition: transform 0.3s, color 0.3s, text-shadow 0.3s;
+}
+
+.socials a:hover {
+    color: #ffd27f;
+    transform: scale(1.3);
+    text-shadow: 0 0 10px #ffd27f;
+}
+
+/* Contact Info */
+.footer-col.contact address {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.footer-col.contact p {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.footer-col.contact p a {
+    color: #fdfcf9;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-col.contact p a:hover {
+    color: #ffd27f;
+    transform: translateX(5px);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   Footer Responsive
+   ========================================================================== */
+@media (max-width: 768px) {
+    .footer-container { grid-template-columns: 1fr; }
+    .socials a { font-size: 1.8rem; margin-right: 15px; }
+    .footer { padding: 3rem 1rem 2rem; }
+    .footer-col { padding: 1.5rem; }
+    .footer-col.contact p { font-size: 0.95rem; gap: 0.5rem; }
+}
+
+@media (max-width: 480px) {
+    .main-header .container { padding: 0.5rem 1rem; }
+    .logo img { height: 65px; max-width: 120px; }
+    .nav-links { width: 100vw; right: -100vw; }
+    .nav-links.open { right: 0; }
+}
+/* Quick Links Section */
+.footer-col.links h4 {
+    font-size: 1.2rem; /* أكبر من السابق */
+    margin-bottom: 1.5rem; /* مسافة جيدة عن الروابط */
+    color: #ffd27f;
+    font-weight: 700;
+    text-shadow: 0 0 5px #ffd27f;
+}
+
+.quick-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem; /* مسافة متساوية بين العناصر */
+}
+
+.quick-links li a {
+    font-size: 1rem; /* يكبر قليلاً ليكون متناسق مع الكارد */
+    font-weight: 500;
+    color: #fdfcf9;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.quick-links li a:hover {
+    color: #ffd27f;
+    transform: translateX(5px); /* نفس تأثير الكاردات */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .quick-links li a {
+        font-size: 1.05rem;
+    }
+}
+ 
+  
+  
